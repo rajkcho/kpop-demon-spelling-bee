@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K·Demon Spelling Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <div id="start-overlay">
+    <div class="overlay-panel">
+      <h2 class="overlay-title">K·POP Demon Hunters</h2>
+      <p class="overlay-subtitle">
+        Drop a PDF or image packed with vocabulary. We’ll extract every word and launch the hunt automatically.
+      </p>
+      <div class="player-setup">
+        <label class="upload-label" for="player-name">Battle name</label>
+        <input id="player-name" class="text-input" type="text" maxlength="24" placeholder="e.g. Nova Slayer" autocomplete="off">
+        <div class="avatar-preview" id="avatar-preview" aria-live="polite">
+          <div class="avatar-glow"></div>
+          <span class="avatar-icon" aria-hidden="true">⚔️</span>
+          <span class="avatar-name">Awaiting name...</span>
+        </div>
+      </div>
+      <label class="upload-label" for="word-upload">Summon your setlist</label>
+      <input id="word-upload" class="file-input" type="file" accept=".pdf,image/*" multiple>
+      <div class="file-status" data-variant="info">Awaiting your summoning scroll… (PDF or image)</div>
+      <div class="overlay-actions">
+        <button id="begin-battle" class="btn secondary" type="button" disabled>Enter the Arena</button>
+        <p class="tip">
+          Tip: Clear, high-contrast images or text-heavy PDFs work best. We'll shuffle the words into demon duet challenges.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="logo-group">
+        <span class="sigil">⚔</span>
+        <h1 class="title">K·POP Demon Hunters Spelling Bee</h1>
+      </div>
+      <p class="subtitle">
+        Conjure each word with perfect rhythm to keep the demonic beat alive.
+      </p>
+    </header>
+
+    <main class="stage-layout">
+      <section class="left-panel">
+        <div class="stage-card">
+          <h2>Summoning Circle</h2>
+          <div id="current-word" class="current-word" aria-live="polite">
+            <p class="placeholder">Awaiting your lyrical incantation…</p>
+          </div>
+          <div class="pulse-ring" aria-hidden="true"></div>
+        </div>
+
+        <form id="answer-form" class="word-form">
+          <label for="answer-input" class="word-label">Spell the chant you just heard</label>
+          <div class="answer-row">
+            <input id="answer-input" name="answer" type="text" autocomplete="off" required
+                   placeholder="Type the word here…">
+            <button type="submit" class="btn primary">Submit Spelling</button>
+          </div>
+        </form>
+
+        <div class="controls">
+          <div class="control-buttons stacked">
+            <button id="auto-mode-btn" class="btn secondary" type="button">Hear Word Again</button>
+            <button id="reset-btn" class="btn ghost" type="button">Summon New Setlist</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <div class="hunter-card" id="hunter-card">
+          <div class="hunter-avatar-frame">
+            <div class="hunter-avatar-glow"></div>
+            <span class="hunter-avatar-icon">⚔️</span>
+          </div>
+          <div class="hunter-meta">
+            <p class="hunter-label">Spellcaster</p>
+            <p class="hunter-name" id="hunter-name">Unnamed Hunter</p>
+            <p class="hunter-alignment" id="hunter-alignment">Awaiting summoning…</p>
+          </div>
+        </div>
+        <div class="score-card">
+          <h2>Fandom Energy</h2>
+          <div class="score-grid">
+            <div class="metric">
+              <p class="score-label">Combo</p>
+              <p id="combo-score" class="score-display">0×</p>
+            </div>
+            <div class="metric">
+              <p class="score-label">Score</p>
+              <p id="score-points" class="score-display">0</p>
+            </div>
+            <div class="metric">
+              <p class="score-label">Correct Words</p>
+              <p id="word-progress" class="score-display">0 / 0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-card" id="bonus-card">
+          <h2>Bonus Stage</h2>
+          <p id="bonus-status">Clear the setlist to unlock bonus foes.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Tip: Upload a fresh setlist anytime and use Hear Word Again if the demon chorus is too sneaky.</p>
+      <div class="toggle-group">
+        <label class="toggle">
+          <input id="music-toggle" type="checkbox" checked>
+          <span class="slider"></span>
+          <span class="label">Backstage Track</span>
+        </label>
+        <label class="toggle">
+          <input id="sfx-toggle" type="checkbox" checked>
+          <span class="slider"></span>
+          <span class="label">Battle Chimes</span>
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <template id="letter-template">
+    <div class="letter-card" role="button" tabindex="0">
+      <span class="letter"></span>
+      <span class="tone-bar" aria-hidden="true"></span>
+    </div>
+  </template>
+
+  <script src="script.js" type="module"></script>
+
+  <form id="answer-form" class="word-form fixed-answer">
+    <label for="answer-input" class="word-label">Spell the chant you just heard</label>
+    <div class="answer-row">
+      <input id="answer-input" name="answer" type="text" autocomplete="off" required
+             placeholder="Type the word here…">
+      <button type="submit" class="btn primary">Submit Spelling</button>
+    </div>
+  </form>
+</body>
+</html>
